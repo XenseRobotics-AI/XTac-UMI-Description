@@ -9,5 +9,5 @@ Importing this package needs no robotics framework.
 
 from taccap_description import master, slave
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 __all__ = ["master", "slave", "__version__"]

@@ -51,7 +51,7 @@ def test_master_urdf_mjcf_usd_fk(side, opening):
     urdf = ET.parse(get_master_urdf_path(side=side)).getroot()
     model = mujoco.MjModel.from_xml_path(str(get_master_mjcf_path(side=side)))
     data = mujoco.MjData(model)
-    assert (model.nq, model.nv, model.nu, model.neq, model.nmocap) == (0, 0, 0, 0, 9)
+    assert (model.nq, model.nv, model.nu, model.neq, model.nmocap) == (0, 0, 0, 0, 8)
     assert not model.geom_contype.any() and not model.geom_conaffinity.any()
     assert not model.body_mass.any() and not model.body_inertia.any()
     set_opening(model, data, opening)

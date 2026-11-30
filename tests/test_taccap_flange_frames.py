@@ -106,7 +106,7 @@ def test_master_visuals_preserved_and_root_on_rear_surface(side, opening):
     angle = opening * .5047492196767601
     old_fk, new_fk = frames(original, angle), frames(current, angle)
     # The root carries the shell meshes; their native frame is the original base_link.
-    assert {l.get("name") for l in current.findall("link")} == {f"{side}_{n}_link" for n in ("base", "right", "left", "pico", "tracker", "eef", "camera", "camera_optical", "follower")}
+    assert {l.get("name") for l in current.findall("link")} == {f"{side}_{n}_link" for n in ("base", "right", "left", "tracker", "eef", "camera", "camera_optical", "follower")}
     old_visuals, new_visuals = visuals(original, old_fk), visuals(current, new_fk)
     shift = new_visuals["base_link.STL"]
     # Root on the rear outer surface: 23.5 mm ahead of the former virtual flange.
@@ -120,8 +120,9 @@ def test_master_visuals_preserved_and_root_on_rear_surface(side, opening):
     eef_axes[:3, :3] = FLANGE_AXES
     # The original link4 origin is within 0.08 mm of the unified fingertip EEF.
     assert np.linalg.norm((shift @ old_fk["link4"])[:3, 3] - new_fk[f"{side}_eef_link"][:3, 3]) < 8e-5
-    # Finger frames take the flange axes; PICO keeps its CAD part frame.
-    for before, after, axes in [("link1", f"{side}_right_link", eef_axes), ("link2", f"{side}_left_link", eef_axes), ("link3", f"{side}_pico_link", np.eye(4))]:
+    # Finger frames take the flange axes. The PICO puck (link3.STL) now hangs on
+    # <side>_tracker_link; its placement is covered by the visual check above.
+    for before, after, axes in [("link1", f"{side}_right_link", eef_axes), ("link2", f"{side}_left_link", eef_axes)]:
         np.testing.assert_allclose(new_fk[after], shift @ old_fk[before] @ axes, atol=1e-12)
     assert new_fk[f"{side}_left_link"][1, 3] > 0
     assert new_fk[f"{side}_right_link"][1, 3] < 0

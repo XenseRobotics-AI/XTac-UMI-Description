@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.0 (2026-11-30)
+
+### Breaking changes
+
+- `<side>_pico_link` and `<side>_pico_joint` are removed from the masters. The
+  PICO puck mesh now hangs on `<side>_tracker_link`, at exactly the same place.
+  That link was only the puck mesh's CAD part frame, an export artefact with no
+  physical meaning, and it was easy to mistake for the tracker pose. Use
+  `<side>_tracker_link`, which reproduces the TacCap-Gripper SDK's built-in
+  tracker → EE extrinsic.
+
 ## 0.2.0 (2026-11-25)
 
 ### Breaking changes

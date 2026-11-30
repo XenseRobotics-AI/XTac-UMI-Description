@@ -1,9 +1,9 @@
 """The tracker datum must reproduce the SDK's built-in tracker->EE extrinsic.
 
 The TacCap-Gripper SDK records poses against a tracker
-frame whose offset to the EEF is a fixed constant. The URDF's ``<side>_pico_link``
-is the *CAD part* frame of the puck mesh and is unrelated to it, so this module
-pins the real datum: ``<side>_tracker_link``.
+frame whose offset to the EEF is a fixed constant. That datum is
+``<side>_tracker_link``. The puck mesh hangs on it, placed by its visual origin
+in the mesh's own *CAD part* frame, which is unrelated to the device axes.
 
 The constants below are the SDK's built-in extrinsic, copied verbatim, and are
 deliberately not imported from the generator, so a typo in either place shows up
@@ -94,14 +94,18 @@ def test_tracker_link_reproduces_the_sdk_extrinsic(side):
 
 
 @pytest.mark.parametrize("side", SIDES)
-def test_tracker_link_is_not_the_pico_part_frame(side):
-    """The two frames share a region but not an orientation: keep them distinct."""
-    _, _, world = model_frames(side)
-    relative = np.linalg.inv(world(f"{side}_pico_link")) @ world(f"{side}_tracker_link")
+def test_tracker_link_is_not_the_puck_part_frame(side):
+    """The datum and the puck mesh's CAD part frame share a region but not an
+    orientation: the mesh must keep a non-trivial visual origin on the datum."""
+    root, _, world = model_frames(side)
+    visual = root.find(f"link[@name='{side}_tracker_link']/visual")
+    assert visual.find("geometry/mesh").get("filename").endswith("/link3.STL")
+    part = world(f"{side}_tracker_link") @ frame(*origin(visual))
+    relative = np.linalg.inv(part) @ world(f"{side}_tracker_link")
     angle = np.degrees(
         np.arccos(np.clip((np.trace(relative[:3, :3]) - 1) / 2, -1, 1))
     )
-    # Measured 72.33 deg (left) and 173.10 deg (right) between the CAD part frame
+    # Measured 89.53 deg (left) and 121.59 deg (right) between the CAD part frame
     # and the device datum. Anything under a few degrees would mean the two were
     # accidentally aliased back together.
     assert angle > 10.0

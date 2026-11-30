@@ -1,10 +1,10 @@
 """PICO tracker frame offsets for the master generator.
 
-``tracker_offsets`` / ``TRACKER_EE_RELABEL`` give the PICO tracker's real datum.
-The URDF ``<side>_pico_link`` / ``taccap_pico_link`` frames are the CAD *part*
-frames of the puck mesh (``link3.STL``), which are export artefacts: on the two
-masters they are not even the same rotation, so they cannot be used as the
-device frame. The device frame is the one the TacCap-Gripper SDK records
+``tracker_offsets`` / ``TRACKER_EE_RELABEL`` give the PICO tracker's real datum,
+``<side>_tracker_link``. The CAD *part* frame of the puck mesh (``link3.STL``) is
+an export artefact: on the two masters it is not even the same rotation, so it
+cannot be used as the device frame (the mesh hangs on the datum, placed by its
+visual origin). The device frame is the one the TacCap-Gripper SDK records
 against (its built-in tracker -> EE extrinsic), and it is anchored here by
 *requiring* the extrinsic it implies to reproduce that SDK value exactly::
 

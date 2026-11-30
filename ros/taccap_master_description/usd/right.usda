@@ -330,10 +330,10 @@ def Xform "Master"
             }
         }
 
-        def Xform "right_pico_link"
+        def Xform "right_tracker_link"
         {
-            quatf xformOp:orient = (0.59203684, 0.3948686, -0.18285476, 0.67833275)
-            double3 xformOp:translate = (-0.032782, 0.024077, 0.013155)
+            quatf xformOp:orient = (0.54931533, 0.22752701, 0.742835, 0.30770162)
+            double3 xformOp:translate = (-0.035075794, 0.029203296, 0.010155299)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
 
             def Mesh "visual" (
@@ -343,17 +343,10 @@ def Xform "Master"
             {
                 rel material:binding = </Master/Looks/taccap_silver>
                 color3f[] primvars:displayColor = [(0.82, 0.81, 0.79)]
-                quatf xformOp:orient = (1, 0, 0, 0)
-                double3 xformOp:translate = (0, 0, 0)
+                quatf xformOp:orient = (0.48795137, -0.477951, -0.5073933, 0.52537453)
+                double3 xformOp:translate = (-0.006165836663939894, -0.0015037406225407758, 0.0005097352814826782)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             }
-        }
-
-        def Xform "right_tracker_link"
-        {
-            quatf xformOp:orient = (0.54931533, 0.22752701, 0.742835, 0.30770162)
-            double3 xformOp:translate = (-0.035075794, 0.029203296, 0.010155299)
-            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         }
 
         def Xform "right_eef_link"

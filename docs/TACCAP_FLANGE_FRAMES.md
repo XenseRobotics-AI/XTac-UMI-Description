@@ -61,8 +61,7 @@ Master:
 | `<side>_base_link` | — | Root, shell |
 | `<side>_right_link` | `<side>_right_joint` | −Y finger, driven, positive opens |
 | `<side>_left_link` | `<side>_left_joint` | +Y finger, mimics with multiplier −1 |
-| `<side>_tracker_link` | `<side>_tracker_joint` (fixed) | PICO tracker datum (see below) |
-| `<side>_pico_link` | `<side>_pico_joint` (fixed) | PICO puck mesh only |
+| `<side>_tracker_link` | `<side>_tracker_joint` (fixed) | PICO tracker datum (see below); carries the puck mesh |
 | `<side>_eef_link` | `<side>_eef_joint` (fixed) | EEF |
 | `<side>_camera_link`, `<side>_camera_optical_link` | fixed | Wrist camera |
 | `<side>_follower_link` | `<side>_follower_joint` (fixed) | Slave-equivalent frame |
@@ -111,8 +110,9 @@ measured in CAD. The two hands are exact mirror images about the XZ plane.
 | --- | --- | --- |
 | `<side>_tracker_link` xyz (m) | `-0.035075794 -0.029203296 0.010155299` | `-0.035075794 0.029203296 0.010155299` |
 
-`<side>_pico_link` only places the puck mesh; its frame is a CAD export artefact
-with no physical meaning. `scripts/_frames.py` derives the tracker frame and
+The puck mesh hangs on `<side>_tracker_link`. Its visual origin places the
+mesh's own CAD part frame, an export artefact with no physical meaning; there is
+no separate puck link. `scripts/_frames.py` derives the tracker frame and
 `tests/test_tracker_frame.py` pins it to the SDK constants.
 
 ## Formats
