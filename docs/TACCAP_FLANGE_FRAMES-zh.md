@@ -55,8 +55,7 @@ URDF、Xacro、MJCF、USD 中均相同。
 | `<side>_base_link` | — | 根，外壳 |
 | `<side>_right_link` | `<side>_right_joint` | −Y 手指，主动，正角度张开 |
 | `<side>_left_link` | `<side>_left_joint` | +Y 手指，系数 −1 跟随 |
-| `<side>_tracker_link` | `<side>_tracker_joint`（fixed） | PICO 追踪器基准（见下文） |
-| `<side>_pico_link` | `<side>_pico_joint`（fixed） | 仅用于摆放 PICO 圆饼网格 |
+| `<side>_tracker_link` | `<side>_tracker_joint`（fixed） | PICO 追踪器基准（见下文），挂着圆饼网格 |
 | `<side>_eef_link` | `<side>_eef_joint`（fixed） | EEF |
 | `<side>_camera_link`、`<side>_camera_optical_link` | fixed | 腕部相机 |
 | `<side>_follower_link` | `<side>_follower_joint`（fixed） | 与从爪对应的坐标系 |
@@ -101,8 +100,9 @@ EEF 的距离均为 195.2514 mm，与 CAD 实测一致；左右手关于 XZ 平�
 | --- | --- | --- |
 | `<side>_tracker_link` xyz（m） | `-0.035075794 -0.029203296 0.010155299` | `-0.035075794 0.029203296 0.010155299` |
 
-`<side>_pico_link` 只用于摆放圆饼网格，其坐标系是 CAD 导出的副产品，没有物理意义。
-推导见 `scripts/_frames.py`，`tests/test_tracker_frame.py` 将其锁定到 SDK 常量。
+圆饼网格挂在 `<side>_tracker_link` 上，由 visual 偏移摆放网格自带的 CAD 零件坐标系（导出的副产品，
+没有物理意义），不再单独设 link。推导见 `scripts/_frames.py`，`tests/test_tracker_frame.py` 将其锁定到
+SDK 常量。
 
 ## 格式
 

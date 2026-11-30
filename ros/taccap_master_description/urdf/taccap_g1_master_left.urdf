@@ -154,28 +154,22 @@
     <limit lower="-0.5047492196767601" upper="0" effort="1" velocity="1" />
     <mimic joint="left_right_joint" multiplier="-1" offset="0" />
   </joint>
-  <link name="left_pico_link">
-    <!-- The PICO puck mesh, kept in its own CAD part frame (export artefact). -->
+  <!-- PICO tracker datum: what TacCap-Gripper records as the tracker pose. The
+       puck mesh hangs on this link; the visual origin places the mesh's own CAD
+       part frame (an export artefact, unrelated to the device axes). Anchored on
+       the SDK's built-in tracker->EE extrinsic, which this frame reproduces exactly:
+         ^eef T_tracker = T(Ry(-90 deg)) * inverse(^tracker T_eef)
+       See scripts/_frames.py and tests/test_tracker_frame.py.
+       Teleoperation: take this frame from the URDF of the side in use. -->
+  <link name="left_tracker_link">
     <visual>
+      <origin xyz="-0.007274248073586478 0.0011699952215673166 0.0009315197694553107" rpy="-1.5613060409504627 -0.03883052167674639 0.11111487292586897" />
       <geometry>
         <mesh filename="../meshes/left/link3.STL" />
       </geometry>
       <material name="left_silver" />
     </visual>
   </link>
-  <joint name="left_pico_joint" type="fixed">
-    <origin xyz="-0.032054 -0.023651 0.014053" rpy="2.8750023051296245 0.8599287316238766 -1.9703474638774119" />
-    <parent link="left_base_link" />
-    <child link="left_pico_link" />
-  </joint>
-  <!-- PICO tracker datum: what TacCap-Gripper records as the tracker pose. This is
-       NOT left_pico_link, which is the puck mesh's CAD part frame (an export
-       artefact, unrelated to the device axes). Anchored on the code's built-in
-       tracker->EE extrinsic, which this frame must reproduce exactly:
-         ^eef T_tracker = T(Ry(-90 deg)) * inverse(^tracker T_eef)
-       See scripts/_frames.py and tests/test_tracker_frame.py.
-       Teleoperation: take this frame from the URDF of the side in use. -->
-  <link name="left_tracker_link" />
   <joint name="left_tracker_joint" type="fixed">
     <origin xyz="-0.035075794 -0.029203296 0.010155299" rpy="-1.855768178207 0.742430111242 -1.979704154721" />
     <parent link="left_base_link" />
