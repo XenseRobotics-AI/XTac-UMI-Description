@@ -27,6 +27,7 @@ jobs:
           from zipfile import ZipFile
           from pathlib import Path
           import glob
+          import os
           from taccap_description import slave, master
           paths = [slave.get_urdf_path(), slave.get_urdf_path(with_mount=True), slave.get_mjcf_path(), slave.get_usd_path(with_mount=True)]
           paths += [f(side=s) for f in (master.get_urdf_path, master.get_mjcf_path, master.get_usd_path) for s in ("left", "right")]
@@ -36,7 +37,7 @@ jobs:
           for p in paths[:2] + paths[4:6]:
               for mesh in ET.parse(p).getroot().iter("mesh"):
                   assert (p.parent / mesh.get("filename")).resolve().is_file(), mesh.get("filename")
-          names = ZipFile(glob.glob("/home/runner/work/XTac-UMI-Description/XTac-UMI-Description/dist/*.whl")[0]).namelist()
+          names = ZipFile(glob.glob(os.path.join(os.environ["GITHUB_WORKSPACE"], "dist", "*.whl"))[0]).namelist()
           assert not any(n.endswith(("/package.xml", "/CMakeLists.txt")) or "/launch/" in n or "/rviz/" in n for n in names)
           print("wheel ok", len(paths))
           PY
