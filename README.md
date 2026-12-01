@@ -29,7 +29,7 @@ so a pip install and a ROS install read the very same files.
 ROS 2 (Humble/Jazzy):
 
 ```bash
-cd ~/ws/src && git clone https://github.com/XenseRobotics-AI/XTac-UMI-Description.git
+cd ~/ws/src && git clone https://github.com/XenseRobotics-AI/xtac-umi-description.git
 cd ~/ws && colcon build && source install/setup.bash
 ros2 launch taccap_slave_description display.launch.py with_mount:=true
 ros2 launch taccap_master_description display.launch.py side:=left
@@ -49,7 +49,7 @@ Attach the slave to your arm:
 Python, no ROS needed:
 
 ```bash
-pip install git+https://github.com/XenseRobotics-AI/XTac-UMI-Description.git
+pip install git+https://github.com/XenseRobotics-AI/xtac-umi-description.git
 ```
 
 ```python
@@ -100,8 +100,8 @@ to reject stale files.
 
 ## Related
 
-- [XTac-UMI G1 documentation](https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/)
-- [TacCap-Gripper SDK](https://github.com/XenseRobotics-AI/TacCap-Gripper): motor
+- [XTac-UMI G1 documentation](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/)
+- [TacCap-Gripper SDK](https://github.com/XenseRobotics-AI/taccap-gripper): motor
   control, IMU/encoder readout and per-device camera intrinsics
 
 ## License and contact

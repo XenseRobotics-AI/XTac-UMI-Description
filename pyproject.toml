@@ -27,12 +27,12 @@ classifiers = [
 dev = ["xacro==2.1.1", "numpy", "scipy>=1.10", "mujoco>=3.3,<4", "usd-core==25.11", "pyyaml>=6", "pytest>=8", "build", "wheel"]
 
 [project.urls]
-Repository = "https://github.com/XenseRobotics-AI/XTac-UMI-Description"
-Documentation = "https://github.com/XenseRobotics-AI/XTac-UMI-Description/blob/main/docs/TACCAP_FLANGE_FRAMES.md"
-Issues = "https://github.com/XenseRobotics-AI/XTac-UMI-Description/issues"
-Changelog = "https://github.com/XenseRobotics-AI/XTac-UMI-Description/releases"
-"G1 documentation" = "https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/"
-SDK = "https://github.com/XenseRobotics-AI/TacCap-Gripper"
+Repository = "https://github.com/XenseRobotics-AI/xtac-umi-description"
+Documentation = "https://github.com/XenseRobotics-AI/xtac-umi-description/blob/main/docs/TACCAP_FLANGE_FRAMES.md"
+Issues = "https://github.com/XenseRobotics-AI/xtac-umi-description/issues"
+Changelog = "https://github.com/XenseRobotics-AI/xtac-umi-description/releases"
+"G1 documentation" = "https://xenserobotics-ai.github.io/xtac-umi-g1-docs/"
+SDK = "https://github.com/XenseRobotics-AI/taccap-gripper"
 
 [tool.setuptools.dynamic]
 version = { attr = "taccap_description.__version__" }
