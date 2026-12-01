@@ -27,7 +27,7 @@ docs/                            坐标系规范与外观
 ROS 2（Humble/Jazzy）：
 
 ```bash
-cd ~/ws/src && git clone https://github.com/XenseRobotics-AI/XTac-UMI-Description.git
+cd ~/ws/src && git clone https://github.com/XenseRobotics-AI/xtac-umi-description.git
 cd ~/ws && colcon build && source install/setup.bash
 ros2 launch taccap_slave_description display.launch.py with_mount:=true
 ros2 launch taccap_master_description display.launch.py side:=left
@@ -47,7 +47,7 @@ ros2 launch taccap_master_description display.launch.py side:=left
 Python（无需 ROS）：
 
 ```bash
-pip install git+https://github.com/XenseRobotics-AI/XTac-UMI-Description.git
+pip install git+https://github.com/XenseRobotics-AI/xtac-umi-description.git
 ```
 
 ```python
@@ -96,8 +96,8 @@ CI 用它拒绝过期文件。
 
 ## 相关链接
 
-- [XTac-UMI G1 文档](https://xenserobotics-ai.github.io/XTac-UMI-G1-Docs/)
-- [TacCap-Gripper SDK](https://github.com/XenseRobotics-AI/TacCap-Gripper)：电机控制、IMU/编码器读取、逐台相机内参
+- [XTac-UMI G1 文档](https://xenserobotics-ai.github.io/xtac-umi-g1-docs/)
+- [TacCap-Gripper SDK](https://github.com/XenseRobotics-AI/taccap-gripper)：电机控制、IMU/编码器读取、逐台相机内参
 
 ## 许可与联系
 
